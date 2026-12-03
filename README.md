@@ -1,8 +1,19 @@
+<div align="center">
+
 # Touchup
 
-**Edit any running web app directly in the browser—copy, fonts, icons, cards, colors, and placement—and sync changes back to source.**
+**Click, edit, and ship UI changes directly from your browser.**
 
-Touchup sits as a lightweight, zero-dependency proxy in front of your local dev server (`localhost:3000`, `5173`, `8080`, etc.). Instead of describing tiny visual tweaks in chat prompts, you click what you want to change, adjust it live, and hit **Save**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg?style=flat-square)](./LICENSE)
+[![Node](https://img.shields.io/badge/Node-%3E%3D18-16a34a?style=flat-square&logo=node.js&logoColor=white)](#quick-start)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2563eb?style=flat-square)](#how-it-works)
+
+</div>
+
+---
+
+Stop writing 5-line prompts just to change a heading, swap an icon, or nudge a card by `12px`.  
+**Touchup** runs a lightweight proxy in front of your local dev server (`localhost:3000`, `5173`, `8080`, etc.), lets you edit the live page visually, and syncs the changes back to your code.
 
 ---
 
@@ -10,33 +21,33 @@ Touchup sits as a lightweight, zero-dependency proxy in front of your local dev 
 
 ```mermaid
 flowchart LR
-  A["Your Dev Server<br/>(localhost:3000)"] --> B["Touchup Proxy<br/>(127.0.0.1:4500)"]
-  B --> C["Browser + Studio Overlay"]
-  C -- "Text Edits" --> D["Direct Source Write-Back"]
+  A["Your Dev Server\nlocalhost:3000"] --> B["Touchup Proxy\n127.0.0.1:4500"]
+  B --> C["Live Browser Studio"]
+  C -- "Text Edits" --> D["Written Straight to Source"]
   C -- "Layout / Cards / Icons" --> E[".touchup/queue.json"]
   E -- "Any AI Agent" --> D
 ```
 
-1. **Direct Text Sync**: Unique copy edits are matched and written straight into your `.html`, `.jsx`, `.tsx`, `.vue`, `.svelte`, or `.astro` files.
-2. **Semantic Patch Queue**: Structural edits (duplicating cards, reordering tabs, swapping icons, resizing, or changing colors/fonts) are saved to `.touchup/queue.json` so any AI coding agent can apply them cleanly to your components.
+1. **Copy edits** are matched and written directly into your `.html`, `.jsx`, `.tsx`, `.vue`, `.svelte`, or `.astro` files.
+2. **Structural & style edits** (cards, tabs, icons, fonts, colors, spacing, drag placement) are queued in `.touchup/queue.json` for any AI coding agent to apply cleanly.
 
 ---
 
 ## Quick Start
 
-### 1. Try the Built-In Playground
+### Try the Built-in Playground
 ```bash
-git clone https://github.com/<your-username>/touchup.git
-cd touchup
+git clone https://github.com/ChaitraAkashGuthula/TOUCH-UP.git
+cd TOUCH-UP
 npm run demo
 ```
-Open **http://127.0.0.1:4500** in your browser.
+Open **http://127.0.0.1:4500** and click any element.
 
-### 2. Proxy Your Own Project
+### Use With Your Own App
 ```bash
 node bin/touchup.mjs start --target http://localhost:3000 --root /path/to/your/app
 ```
-Or link it globally once:
+Or install globally:
 ```bash
 npm link
 touchup start --target http://localhost:3000 --root .
@@ -44,38 +55,37 @@ touchup start --target http://localhost:3000 --root .
 
 ---
 
-## What You Can Edit Live
+## Controls & Features
 
-| Feature | How to Use |
+| Action | What It Does |
 |---|---|
-| **Inline Copy** | Double-click any heading, paragraph, button, or tab label (`Enter` commits, `Esc` cancels) |
-| **Website Fonts** | Open **Text & Font** to preview and apply fonts already used on your site, plus exact `px` sizes |
-| **Cards & Tabs** | Select any item to **Duplicate**, **Delete**, or reorder with `◀` / `▶` |
+| **Double-click text** | Edit headings, paragraphs, buttons, or tab labels inline (`Enter` saves, `Esc` cancels) |
+| **Text & Font** | Pick from fonts already used on your site (with live preview) and set exact `px` sizes |
 | **Hold & Drag** | Drag any card, tab, or text to reorder siblings or place it freely on empty space |
-| **Smart Resize** | Drag the bottom-right corner handle to scale text/tabs (`font-size`) or resize cards (`width × height`) |
+| **Corner Handle (`↘`)** | Drag to scale text/tabs (`font-size`) or resize cards (`width × height`) |
 | **Assets & Icons** | Swap `<svg>` icons or drag-and-drop an image/SVG file to replace an element |
-| **Px & Color** | Set exact `px` values for `width`, `height`, `padding`, `margin`, `gap`, `radius`, and `background` |
-| **Undo & Discard** | `Cmd/Ctrl+Z` undoes step-by-step; **Discard** reverts all unsaved changes in one click |
+| **Px & Place** | Type exact `px` values for `width`, `height`, `padding`, `margin`, `gap`, `radius`, and `background` color |
+| **Undo / Discard** | `Cmd/Ctrl+Z` undoes step-by-step; **Discard** reverts all unsaved changes in one click |
+| **Edit / Preview** | Toggle between editing mode and clean live preview |
 
 ---
 
-## Works With Any AI Agent
+## Use With Any AI Agent
 
-Touchup includes a universal [`SKILL.md`](./SKILL.md) that works with **Cursor, Claude Code, Windsurf, Antigravity, Codex**, or any agent that can run CLI commands.
+Touchup ships with a universal [`SKILL.md`](./SKILL.md) that works with **Cursor, Claude Code, Windsurf, Antigravity, Codex**, or any CLI-capable agent.
 
-When you click **Save** in the browser, tell your agent:
-> *"apply changes"*
-
-The agent runs:
-```bash
-touchup list --root .      # reads .touchup/queue.json
-# applies each structural/style patch to your components
-touchup done <id> --root . # clears the queue
-```
+1. Make your edits in the browser and click **Save** (`Cmd/Ctrl+S`).
+2. Tell your agent: **"apply changes"**.
+3. Your agent reads the queue and applies each patch to your components:
+   ```bash
+   touchup list --root .       # inspect queued edits
+   touchup done <id> --root .  # mark applied
+   ```
 
 ---
 
 ## Security
-- Binds strictly to `127.0.0.1`.
-- Every session generates a random 128-bit token required for `/__touchup/api/save`.
+
+- Binds strictly to `127.0.0.1` (never exposed to your network).
+- Generates a random 128-bit session token for every run.
 - `.touchup/` is gitignored by default.
