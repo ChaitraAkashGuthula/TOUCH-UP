@@ -1,0 +1,24 @@
+{
+  "name": "touchup",
+  "version": "1.0.0",
+  "description": "Visual live-editing proxy for local web apps. Edit copy, fonts, icons, cards, colors, and layout directly in the browser and sync changes to source.",
+  "type": "module",
+  "bin": {
+    "touchup": "./bin/touchup.mjs"
+  },
+  "scripts": {
+    "start": "node bin/touchup.mjs start",
+    "demo": "node bin/touchup.mjs start --demo"
+  },
+  "keywords": [
+    "visual-editor",
+    "live-edit",
+    "dev-proxy",
+    "design-tools",
+    "frontend"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
